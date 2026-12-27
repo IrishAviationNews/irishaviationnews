@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irish Aviation News | Ireland's Aviation News</title>
+<meta name="description" content="Independent aviation news covering Ireland's airlines, airports, routes and aviation industry.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#182b40}
+header{border-bottom:1px solid #dce4ec}
+.top{background:#102d4c;color:white;padding:9px 5%;font-size:12px}
+.brand{padding:25px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo h1{font-size:30px;color:#102d4c;letter-spacing:-1px}
+.logo p{color:#64809b;font-size:12px;margin-top:5px}
+nav{background:#102d4c;padding:0 5%;display:flex;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;padding:15px 13px;font-size:13px;font-weight:bold}
+nav a:hover,nav a.active{background:#28669c}
+.container{max-width:1200px;margin:auto;padding:28px 20px}
+.section-title{font-size:21px;border-left:4px solid #65a9df;padding-left:12px;margin-bottom:20px}
+.feature{display:grid;grid-template-columns:1.6fr 1fr;gap:25px;margin-bottom:40px}
+.hero{min-height:320px;background:linear-gradient(0deg,#102d4c 0%,transparent 75%),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200') center/cover;border-radius:5px;display:flex;align-items:end;padding:25px;color:white}
+.hero h2{font-size:30px;line-height:1.2;margin:10px 0}
+.tag{background:#438fc8;color:white;padding:5px 9px;font-size:11px;font-weight:bold;display:inline-block}
+.side{display:flex;flex-direction:column;gap:15px}
+.side-item{padding:18px;background:#f1f6fa;border-left:3px solid #65a9df}
+.side-item h3{font-size:16px;margin:9px 0}
+.side-item p{font-size:12px;color:#73859a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid #e1e8ef;border-radius:5px;overflow:hidden;background:white}
+.card img{width:100%;height:175px;object-fit:cover;background:#dce8f1}
+.card-content{padding:17px}
+.card h3{font-size:18px;line-height:1.35;margin:10px 0}
+.card p{font-size:13px;color:#718096;line-height:1.6}
+.date{font-size:11px;color:#8295a8;margin-top:12px}
+.search{padding:9px 12px;border:1px solid #cbd8e4;border-radius:4px;width:220px}
+.heading-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+.empty{padding:30px;background:#f3f7fa;text-align:center;color:#718096;grid-column:1/-1}
+footer{background:#102d4c;color:white;padding:35px 5%;margin-top:50px}
+footer p{font-size:13px;color:#c3d4e4;margin-top:10px}
+@media(max-width:750px){
+.brand{align-items:flex-start;gap:12px;flex-direction:column}
+nav{padding:0 10px}
+nav a{padding:12px 9px;font-size:12px}
+.feature{grid-template-columns:1fr}
+.hero{min-height:260px}
+.grid{grid-template-columns:1fr}
+.heading-row{align-items:flex-start;flex-direction:column}
+.search{width:100%}
+.hero h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="top">INDEPENDENT IRISH AVIATION NEWS</div>
+<div class="brand">
+<div class="logo">
+<h1>IRISH AVIATION NEWS</h1>
+<p>Keeping Ireland informed on aviation</p>
+</div>
+</div>
+<nav id="navigation">
+<a href="#" class="active" data-category="All">HOME</a>
+<a href="#" data-category="Airlines">AIRLINES</a>
+<a href="#" data-category="New Routes">NEW ROUTES</a>
+<a href="#" data-category="Airports">AIRPORTS</a>
+<a href="#" data-category="Aircraft">AIRCRAFT</a>
+<a href="#" data-category="Business">BUSINESS</a>
+<a href="#" data-category="International">INTERNATIONAL</a>
+</nav>
+</header>
+
+<main class="container">
+<div class="feature">
+<div class="hero">
+<div>
+<span class="tag">WELCOME</span>
+<h2>Irish Aviation News</h2>
+<p>Independent news and developments from Ireland's aviation industry.</p>
+</div>
+</div>
+<div class="side">
+<div class="side-item">
+<span class="tag">OUR COVERAGE</span>
+<h3>Airlines and routes</h3>
+<p>Follow airline developments and new connections from Ireland.</p>
+</div>
+<div class="side-item">
+<span class="tag">OUR COVERAGE</span>
+<h3>Ireland's airports</h3>
+<p>News from Dublin, Cork, Shannon and airports across Ireland.</p>
+</div>
+<div class="side-item">
+<span class="tag">OUR COVERAGE</span>
+<h3>Aviation industry</h3>
+<p>Aircraft, business, developments and industry news.</p>
+</div>
+</div>
+</div>
+
+<div class="heading-row">
+<h2 class="section-title" id="sectionTitle">LATEST AVIATION NEWS</h2>
+<input class="search" id="search" placeholder="Search articles...">
+</div>
+<div class="grid" id="articles">
+<div class="empty">Your news articles will appear here once you publish them.</div>
+</div>
+</main>
+
+<footer>
+<h2>IRISH AVIATION NEWS</h2>
+<p>Independent English-language aviation news from Ireland.</p>
+<p>© <span id="year"></span> Irish Aviation News. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+const term=search.value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.textContent.toLowerCase().includes(term)?'':'none';
+});
+});
+document.querySelectorAll('nav a').forEach(link=>{
+link.addEventListener('click',event=>{
+event.preventDefault();
+document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+link.classList.add('active');
+document.getElementById('sectionTitle').textContent=
+link.dataset.category==='All'?'LATEST AVIATION NEWS':link.dataset.category.toUpperCase();
+});
+});
+</script>
+</body>
+</html>
