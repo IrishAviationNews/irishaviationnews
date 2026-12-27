@@ -2,151 +2,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard | Irish Aviation News</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irish Aviation News | Admin</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f1f4f8;
-      color: #172337;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f4f8;
+  color: #172337;
+}
 
-    .sidebar {
-      position: fixed;
-      width: 250px;
-      height: 100vh;
-      background: #10243e;
-      color: white;
-      padding: 25px 18px;
-    }
+button, input, textarea, select {
+  font: inherit;
+}
 
-    .sidebar h2 {
-      font-size: 19px;
-      margin-bottom: 35px;
-      line-height: 1.5;
-    }
+button {
+  cursor: pointer;
+}
 
-    .sidebar a {
-      display: block;
-      color: #cbd5e1;
-      text-decoration: none;
-      padding: 14px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
+.login-screen {
+  position: fixed;
+  inset: 0;
+  background: #10243e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
 
-    .sidebar a:hover,
-    .sidebar a.active {
-      background: #24466d;
-      color: white;
-    }
+.login-box {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
 
-    .main {
-      margin-left: 250px;
-      padding: 35px;
-    }
+.login-logo {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 35px;
-      gap: 15px;
-    }
+.login-box h1 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
 
-    .topbar h1 {
-      font-size: 27px;
-    }
+.login-box p {
+  color: #718096;
+  margin-bottom: 20px;
+}
 
-    .admin-label {
-      background: #dceafe;
-      color: #174b85;
-      padding: 10px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-    }
+.login-box input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d5dce5;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 30px;
-    }
+.login-box button {
+  width: 100%;
+  background: #174b85;
+  color: white;
+  border: 0;
+  padding: 14px;
+  border-radius: 6px;
+  font-weight: bold;
+}
 
-    .stat-card {
-      background: white;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px #0000000a;
-    }
+#loginError {
+  color: #dc2626;
+  margin-top: 15px;
+}
 
-    .stat-card p {
-      color: #718096;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
+.app {
+  display: none;
+}
 
-    .stat-card h2 {
-      font-size: 30px;
-    }
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 245px;
+  height: 100vh;
+  background: #10243e;
+  color: white;
+  padding: 25px 18px;
+  overflow-y: auto;
+}
 
-    .content-card {
-      background: white;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px #0000000a;
-    }
+.sidebar h2 {
+  font-size: 19px;
+  line-height: 1.5;
+  margin-bottom: 35px;
+}
 
-    @media (max-width: 700px) {
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-      }
+.sidebar a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 6px;
+  margin-bottom: 7px;
+}
 
-      .sidebar h2 {
-        margin-bottom: 15px;
-      }
+.sidebar a:hover,
+.sidebar a.active {
+  background: #24466d;
+  color: white;
+}
 
-      .main {
-        margin-left: 0;
-        padding: 18px;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+.sidebar .logout {
+  margin-top: 30px;
+  color: #ffb4b4;
+}
+</style>
 </head>
 
 <body>
 
+<!-- LOGIN SCREEN -->
+
+<div class="login-screen" id="loginScreen">
+
+  <div class="login-box">
+
+    <div class="login-logo">✈️</div>
+
+    <h1>Irish Aviation News</h1>
+
+    <p>Administrator Login</p>
+
+    <form id="loginForm">
+
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="Administrator password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Sign In
+      </button>
+
+      <p id="loginError"></p>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- ADMIN APPLICATION -->
+
+<div class="app" id="app">
+
+  <!-- SIDEBAR -->
+
   <aside class="sidebar">
+
     <h2>✈ IRISH AVIATION NEWS<br>ADMIN PANEL</h2>
 
-    <a href="#" class="active">Dashboard</a>
+    <a href="#dashboard" class="active">Dashboard</a>
+
     <a href="#articles">Manage Articles</a>
+
     <a href="#create">Write Article</a>
-    <a href="#settings">Settings</a>
+
+    <a href="#categories">Categories</a>
+
     <a href="index.html">View Website ↗</a>
+
+    <a href="#" class="logout" id="logoutButton">
+      Logout
+    </a>
+
   </aside>
+
+  <!-- MAIN CONTENT -->
 
   <main class="main">
 
-    <header class="topbar">
+    <header class="topbar" id="dashboard">
+
       <h1>Dashboard</h1>
+
       <span class="admin-label">Administrator</span>
+
     </header>
+
+    <!-- DASHBOARD STATISTICS -->
 
     <section class="stats">
 
@@ -167,254 +223,196 @@
 
     </section>
 
+    <!-- WELCOME -->
+
     <section class="content-card">
+
       <h2>Welcome to your newsroom</h2>
-      <p style="margin-top:12px;color:#718096;">
+
+      <p class="muted">
         Manage Irish aviation news, publish stories and
         keep your readers informed.
       </p>
+
+      <p id="connectionStatus" class="notice"
+         style="margin-top:15px">
+        Connecting to newsroom...
+      </p>
+
     </section>
 
-    <!-- ARTICLE MANAGEMENT -->
+    <!-- ARTICLE LIST -->
 
-    <section class="content-card" id="articles"
-      style="margin-top:25px;">
+    <section class="content-card" id="articles">
 
       <h2>Manage Articles</h2>
 
-      <p style="color:#718096;margin:10px 0 20px;">
-        View and manage your aviation news stories.
+      <p class="muted">
+        View, edit and delete your news stories.
       </p>
 
-      <div id="articleList">
-        <p style="color:#718096;">
-          Articles will appear here once connected to D1.
-        </p>
+      <div id="articleList" style="margin-top:20px">
+        Loading articles...
       </div>
 
     </section>
 
-    <!-- CREATE ARTICLE -->
+    <!-- ARTICLE EDITOR -->
 
-    <section class="content-card" id="create"
-      style="margin-top:25px;">
+    <section class="content-card" id="create">
 
-      <h2>Write a New Article</h2>
+      <h2 id="editorHeading">Write a New Article</h2>
 
-      <p style="color:#718096;margin:10px 0 25px;">
-        Create a new story for Irish Aviation News.
+      <p class="muted">
+        Create and publish a new aviation news story.
       </p>
+
+      <div id="editorNotice" class="notice hidden"></div>
 
       <form id="articleForm">
 
-        <label>Article Headline</label>
-        <input type="text" id="articleTitle"
-          placeholder="Enter article headline..." required>
+        <input type="hidden" id="editArticleId">
 
-        <label>Subtitle</label>
-        <input type="text" id="articleSubtitle"
-          placeholder="Enter article subtitle...">
+        <label for="articleTitle">Headline *</label>
 
-        <label>Category</label>
+        <input
+          type="text"
+          id="articleTitle"
+          placeholder="Enter article headline..."
+          required
+        >
+
+        <label for="articleSubtitle">Subtitle</label>
+
+        <input
+          type="text"
+          id="articleSubtitle"
+          placeholder="Enter article subtitle..."
+        >
+
+        <label for="articleCategory">Category *</label>
+
         <select id="articleCategory" required>
           <option value="">Select category</option>
-          <option value="Airlines">Airlines</option>
-          <option value="Airports">Airports</option>
-          <option value="Aircraft">Aircraft</option>
-          <option value="New Routes">New Routes</option>
-          <option value="Irish Aviation">Irish Aviation</option>
-          <option value="International">International</option>
-          <option value="Business">Business</option>
         </select>
 
-        <label>Author</label>
-        <input type="text" id="articleAuthor"
-          placeholder="Author name">
+        <label for="articleAuthor">Author</label>
 
-        <label>Featured Image URL</label>
-        <input type="url" id="articleImage"
-          placeholder="https://example.com/image.jpg">
+        <input
+          type="text"
+          id="articleAuthor"
+          placeholder="Author name"
+        >
 
-        <label>Article Content</label>
-        <textarea id="articleContent"
+        <label for="articleImage">Featured Image URL</label>
+
+        <input
+          type="url"
+          id="articleImage"
+          placeholder="https://example.com/image.jpg"
+        >
+
+        <label for="articleContent">Article Content *</label>
+
+        <textarea
+          id="articleContent"
           rows="12"
           placeholder="Write your news story here..."
-          required></textarea>
+          required
+        ></textarea>
 
-        <label>Publishing Status</label>
+        <label for="articleStatus">Publishing Status</label>
+
         <select id="articleStatus">
-          <option value="draft">Save as Draft</option>
-          <option value="published">Publish Article</option>
+          <option value="0">Save as Draft</option>
+          <option value="1">Publish Article</option>
         </select>
 
-        <button type="submit" id="saveArticle">
-          Save Article
-        </button>
+        <div class="form-buttons">
+
+          <button type="submit" class="primary" id="saveArticle">
+            Save Article
+          </button>
+
+          <button
+            type="button"
+            class="secondary hidden"
+            id="cancelEdit"
+          >
+            Cancel Editing
+          </button>
+
+        </div>
 
       </form>
 
     </section>
 
-    /* ARTICLE EDITOR */
+    <!-- CATEGORY MANAGEMENT -->
 
-    #articleForm {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 20px;
-    }
+    <section class="content-card" id="categories">
 
-    #articleForm label {
-      font-weight: bold;
-      font-size: 14px;
-      margin-top: 8px;
-    }
+      <h2>Manage Categories</h2>
 
-    #articleForm input,
-    #articleForm select,
-    #articleForm textarea {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #d5dce5;
-      border-radius: 6px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      background: white;
-    }
+      <p class="muted">
+        Add and remove your aviation news categories.
+      </p>
 
-    #articleForm textarea {
-      resize: vertical;
-      line-height: 1.6;
-    }
-
-    #saveArticle {
-      background: #174b85;
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    #saveArticle:hover {
-      background: #102f55;
-    }
-<body>
-  <!-- ADMIN LOGIN -->
-
-  <div id="loginScreen" class="login-screen">
-    <div class="login-box">
-
-      <div class="login-logo">✈</div>
-
-      <h1>Irish Aviation News</h1>
-      <p>Administrator Login</p>
-
-      <form id="loginForm">
+      <form id="categoryForm">
 
         <input
-          type="password"
-          id="adminPassword"
-          placeholder="Administrator password"
+          type="text"
+          id="categoryName"
+          placeholder="Enter new category name..."
           required
         >
 
-        <button type="submit" id="loginButton">
-          Sign In
+        <button
+          type="submit"
+          class="primary"
+          id="addCategoryButton"
+        >
+          Add Category
         </button>
-
-        <p id="loginError"></p>
 
       </form>
 
-    </div>
-  </div>
+      <div id="categoryList" style="margin-top:20px">
+        Loading categories...
+      </div>
 
-    /* LOGIN SCREEN */
+    </section>
 
-    .login-screen {
-      position: fixed;
-      inset: 0;
-      background: #10243e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 20px;
-    }
+    <p class="muted" style="text-align:center;padding:20px">
+      Irish Aviation News Administration
+    </p>
 
-    .login-box {
-      background: white;
-      width: 100%;
-      max-width: 400px;
-      padding: 35px;
-      border-radius: 12px;
-      text-align: center;
-    }
+  </main>
 
-    .login-logo {
-      font-size: 45px;
-      margin-bottom: 15px;
-    }
-
-    .login-box h1 {
-      font-size: 23px;
-      margin-bottom: 8px;
-    }
-
-    .login-box p {
-      color: #718096;
-      margin-bottom: 22px;
-    }
-
-    .login-box input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #d5dce5;
-      border-radius: 6px;
-      margin-bottom: 15px;
-    }
-
-    .login-box button {
-      width: 100%;
-      padding: 14px;
-      background: #174b85;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    #loginError {
-      color: #dc2626;
-      margin-top: 15px;
-      font-size: 13px;
-    }
-
-    .sidebar,
-    .main {
-      display: none;
-    }
+</div>
 
 <script>
+
+// =====================================
+// CONFIGURATION
+// =====================================
+
 const API_URL =
   "https://irish-aviation-api.simpleaviationyt2019.workers.dev";
 
 let adminToken = sessionStorage.getItem("ian_admin_token");
 
-const loginScreen = document.getElementById("loginScreen");
+let articles = [];
+let categories = [];
 
-function showDashboard() {
-  loginScreen.style.display = "none";
-  document.querySelector(".sidebar").style.display = "block";
-  document.querySelector(".main").style.display = "block";
-}
+const $ = id => document.getElementById(id);
+
+// =====================================
+// API REQUEST
+// =====================================
 
 async function apiRequest(path, options = {}) {
+
   const headers = {
     "Content-Type": "application/json",
     ...(options.headers || {})
@@ -424,38 +422,47 @@ async function apiRequest(path, options = {}) {
     headers.Authorization = "Bearer " + adminToken;
   }
 
-  const result = await fetch(API_URL + path, {
+  const response = await fetch(API_URL + path, {
     ...options,
     headers
   });
 
-  const data = await result.json();
+  const data = await response.json();
 
-  if (!result.ok) {
+  if (!response.ok) {
+
+    if (response.status === 401) {
+      logout();
+    }
+
     throw new Error(data.error || "Request failed.");
+
   }
 
   return data;
+
 }
 
-// ADMIN LOGIN
+// =====================================
+// LOGIN
+// =====================================
 
-document.getElementById("loginForm")
-.addEventListener("submit", async function(event) {
+$("loginForm").addEventListener("submit", async event => {
+
   event.preventDefault();
 
-  const button = document.getElementById("loginButton");
-  const error = document.getElementById("loginError");
+  const button = $("loginButton");
 
   button.disabled = true;
   button.textContent = "Signing in...";
-  error.textContent = "";
+  $("loginError").textContent = "";
 
   try {
+
     const result = await apiRequest("/api/login", {
       method: "POST",
       body: JSON.stringify({
-        password: document.getElementById("adminPassword").value
+        password: $("adminPassword").value
       })
     });
 
@@ -463,166 +470,351 @@ document.getElementById("loginForm")
 
     sessionStorage.setItem("ian_admin_token", adminToken);
 
-    showDashboard();
-    await loadArticles();
+    await openDashboard();
 
-  } catch (err) {
-    error.textContent = err.message;
+  } catch (error) {
+
+    $("loginError").textContent = error.message;
+
   } finally {
+
     button.disabled = false;
     button.textContent = "Sign In";
+
   }
+
 });
 
-// LOAD ARTICLES FROM D1
+// =====================================
+// OPEN DASHBOARD
+// =====================================
 
+async function openDashboard() {
+
+  $("loginScreen").style.display = "none";
+  $("app").style.display = "block";
+
+  try {
+
+    await Promise.all([
+      loadArticles(),
+      loadCategories()
+    ]);
+
+    $("connectionStatus").textContent =
+      "Connected successfully to Cloudflare D1.";
+
+  } catch (error) {
+
+    $("connectionStatus").textContent =
+      "Connection error: " + error.message;
+
+  }
+
+}
 
 // =====================================
-// PART 5 - ARTICLE MANAGEMENT
+// LOAD ARTICLES
 // =====================================
 
 async function loadArticles() {
 
-  try {
+  articles = await apiRequest("/api/admin/articles");
 
-    const articles = await apiRequest("/api/admin/articles");
+  $("totalCount").textContent = articles.length;
 
-    document.getElementById("totalCount").textContent =
-      articles.length;
+  $("publishedCount").textContent =
+    articles.filter(a => Number(a.published) === 1).length;
 
-    document.getElementById("publishedCount").textContent =
-      articles.filter(a => Number(a.published) === 1).length;
+  $("draftCount").textContent =
+    articles.filter(a => Number(a.published) === 0).length;
 
-    document.getElementById("draftCount").textContent =
-      articles.filter(a => Number(a.published) === 0).length;
+  const list = $("articleList");
 
-    const list = document.getElementById("articleList");
-    list.replaceChildren();
+  list.replaceChildren();
 
-    if (!articles.length) {
-      list.textContent = "No articles found.";
-      return;
-    }
+  if (!articles.length) {
 
-    articles.forEach(article => {
+    list.textContent = "No articles found. Write your first story!";
 
-      const item = document.createElement("div");
-
-      item.style.padding = "18px";
-      item.style.borderBottom = "1px solid #e5e7eb";
-
-      const title = document.createElement("h3");
-      title.textContent = article.title;
-
-      const info = document.createElement("p");
-
-      info.style.color = "#718096";
-      info.style.margin = "8px 0";
-
-      info.textContent =
-        article.category + " | " +
-        (Number(article.published) === 1
-          ? "Published"
-          : "Draft");
-
-      const editButton = document.createElement("button");
-
-      editButton.textContent = "Edit";
-      editButton.style.cssText =
-        "background:#174b85;color:white;padding:9px 16px;border:0;border-radius:5px;margin-right:8px;cursor:pointer;";
-
-      editButton.addEventListener("click", () => {
-        editArticle(article);
-      });
-
-      const deleteButton = document.createElement("button");
-
-      deleteButton.textContent = "Delete";
-
-      deleteButton.style.cssText =
-        "background:#dc2626;color:white;padding:9px 16px;border:0;border-radius:5px;cursor:pointer;";
-
-      deleteButton.addEventListener("click", () => {
-        deleteArticle(article.id);
-      });
-
-      item.append(title, info, editButton, deleteButton);
-
-      list.appendChild(item);
-
-    });
-
-  } catch (error) {
-
-    document.getElementById("articleList").textContent =
-      "Could not load articles: " + error.message;
+    return;
 
   }
+
+  articles.forEach(article => {
+
+    const item = document.createElement("div");
+    item.className = "article-item";
+
+    const title = document.createElement("h3");
+    title.textContent = article.title;
+
+    const info = document.createElement("p");
+    info.className = "article-info";
+
+    info.textContent =
+      (article.category || "Uncategorised") +
+      " | " +
+      (Number(article.published) === 1 ? "Published" : "Draft");
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "primary";
+    edit.textContent = "Edit";
+
+    edit.addEventListener("click", () => editArticle(article));
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Delete";
+
+    remove.addEventListener("click", () => deleteArticle(article.id));
+
+    actions.append(edit, remove);
+    item.append(title, info, actions);
+
+    list.appendChild(item);
+
+  });
 
 }
 
-// EDIT ARTICLE
+// =====================================
+// LOAD CATEGORIES
+// =====================================
 
-async function editArticle(article) {
+async function loadCategories() {
 
-  const title = prompt("Article headline:", article.title);
-  if (title === null) return;
+  categories = await apiRequest("/api/categories");
 
-  const subtitle = prompt("Subtitle:", article.subtitle || "");
-  if (subtitle === null) return;
+  const dropdown = $("articleCategory");
+  const selected = dropdown.value;
 
-  const category = prompt("Category:", article.category);
-  if (category === null) return;
+  dropdown.replaceChildren(
+    new Option("Select category", "")
+  );
 
-  const content = prompt("Article content:", article.content);
-  if (content === null) return;
+  categories.forEach(category => {
 
-  const image = prompt("Image URL:", article.image_url || "");
-  if (image === null) return;
+    dropdown.add(
+      new Option(category.name, category.name)
+    );
 
-  if (!title.trim() || !category.trim() || !content.trim()) {
-    alert("Title, category and content are required.");
-    return;
+  });
+
+  if (categories.some(c => c.name === selected)) {
+    dropdown.value = selected;
   }
 
-  try {
+  const list = $("categoryList");
 
-    await apiRequest("/api/articles/" + article.id, {
+  list.replaceChildren();
 
-      method: "PUT",
+  if (!categories.length) {
 
-      body: JSON.stringify({
-        title: title.trim(),
-        subtitle: subtitle,
-        category: category.trim(),
-        content: content,
-        image_url: image,
-        published: Number(article.published) === 1
-      })
+    list.textContent = "No categories created yet.";
+
+    return;
+
+  }
+
+  categories.forEach(category => {
+
+    const item = document.createElement("div");
+    item.className = "category-item";
+
+    const name = document.createElement("strong");
+    name.textContent = category.name;
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Delete";
+
+    remove.addEventListener("click", async () => {
+
+      if (!confirm("Delete category " + category.name + "?")) {
+        return;
+      }
+
+      try {
+
+        await apiRequest("/api/categories/" + category.id, {
+          method: "DELETE"
+        });
+
+        await loadCategories();
+
+      } catch (error) {
+
+        alert(error.message);
+
+      }
 
     });
 
-    alert("Article updated successfully!");
+    item.append(name, remove);
+    list.appendChild(item);
+
+  });
+
+}
+
+// =====================================
+// CREATE OR UPDATE ARTICLE
+// =====================================
+
+$("articleForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const button = $("saveArticle");
+
+  const id = $("editArticleId").value;
+
+  const payload = {
+
+    title: $("articleTitle").value.trim(),
+
+    subtitle: $("articleSubtitle").value.trim(),
+
+    category: $("articleCategory").value,
+
+    content: $("articleContent").value.trim(),
+
+    image_url: $("articleImage").value.trim(),
+
+    published: $("articleStatus").value === "1"
+
+  };
+
+  if (!payload.title || !payload.category || !payload.content) {
+
+    alert("Please complete all required fields.");
+
+    return;
+
+  }
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+
+    if (id) {
+
+      await apiRequest("/api/articles/" + id, {
+
+        method: "PUT",
+
+        body: JSON.stringify(payload)
+
+      });
+
+      alert("Article updated successfully!");
+
+    } else {
+
+      await apiRequest("/api/articles", {
+
+        method: "POST",
+
+        body: JSON.stringify(payload)
+
+      });
+
+      alert(
+        payload.published
+          ? "Article published successfully!"
+          : "Article saved as a draft!"
+      );
+
+    }
+
+    resetEditor();
 
     await loadArticles();
 
   } catch (error) {
 
-    alert("Could not update article: " + error.message);
+    alert("Error: " + error.message);
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Save Article";
 
   }
 
+});
+
+// =====================================
+// EDIT ARTICLE
+// =====================================
+
+function editArticle(article) {
+
+  $("editArticleId").value = article.id;
+
+  $("articleTitle").value = article.title || "";
+  $("articleSubtitle").value = article.subtitle || "";
+  $("articleContent").value = article.content || "";
+  $("articleImage").value = article.image_url || "";
+
+  $("articleCategory").value = article.category || "";
+
+  $("articleStatus").value =
+    Number(article.published) === 1 ? "1" : "0";
+
+  $("editorHeading").textContent = "Edit Article";
+
+  $("saveArticle").textContent = "Update Article";
+
+  $("cancelEdit").classList.remove("hidden");
+
+  $("editorNotice").textContent =
+    "You are editing article #" + article.id;
+
+  $("editorNotice").classList.remove("hidden");
+
+  location.hash = "create";
+
 }
 
+// =====================================
+// RESET EDITOR
+// =====================================
+
+function resetEditor() {
+
+  $("articleForm").reset();
+
+  $("editArticleId").value = "";
+
+  $("editorHeading").textContent = "Write a New Article";
+
+  $("saveArticle").textContent = "Save Article";
+
+  $("cancelEdit").classList.add("hidden");
+
+  $("editorNotice").classList.add("hidden");
+
+}
+
+$("cancelEdit").addEventListener("click", resetEditor);
+
+// =====================================
 // DELETE ARTICLE
+// =====================================
 
 async function deleteArticle(id) {
 
-  const confirmed = confirm(
+  if (!confirm(
     "Are you sure you want to permanently delete this article?"
-  );
-
-  if (!confirmed) return;
+  )) {
+    return;
+  }
 
   try {
 
@@ -642,235 +834,99 @@ async function deleteArticle(id) {
 
 }
 
-  try {
-    const articles = await apiRequest("/api/admin/articles");
-
-    document.getElementById("totalCount").textContent =
-      articles.length;
-
-    document.getElementById("publishedCount").textContent =
-      articles.filter(a => Number(a.published) === 1).length;
-
-    document.getElementById("draftCount").textContent =
-      articles.filter(a => Number(a.published) === 0).length;
-
-    const list = document.getElementById("articleList");
-    list.replaceChildren();
-
-    if (articles.length === 0) {
-      list.textContent = "No articles found.";
-      return;
-    }
-
-    articles.forEach(article => {
-      const item = document.createElement("div");
-
-      item.style.padding = "15px";
-      item.style.borderBottom = "1px solid #e5e7eb";
-
-      const title = document.createElement("strong");
-      title.textContent = article.title;
-
-      const status = document.createElement("p");
-      status.style.marginTop = "7px";
-      status.style.color = "#718096";
-      status.textContent =
-        Number(article.published) === 1
-          ? "Published"
-          : "Draft";
-
-      item.append(title, status);
-      list.appendChild(item);
-    });
-
-  } catch (err) {
-    if (err.message.includes("login")) {
-      sessionStorage.removeItem("ian_admin_token");
-      adminToken = null;
-      loginScreen.style.display = "flex";
-      document.querySelector(".sidebar").style.display = "none";
-      document.querySelector(".main").style.display = "none";
-    }
-
-    document.getElementById("articleList").textContent =
-      "Could not load articles: " + err.message;
-  }
-}
-
-// RESTORE EXISTING SESSION
-
-if (adminToken) {
-  showDashboard();
-  loadArticles();
-}
-  
 // =====================================
-// PART 4 - SAVE AND PUBLISH ARTICLES
+// ADD CATEGORY
 // =====================================
 
-document.getElementById("articleForm")
-.addEventListener("submit", async function(event) {
+$("categoryForm").addEventListener("submit", async event => {
 
   event.preventDefault();
 
-  if (!adminToken) {
-    alert("Please log in first.");
-    return;
-  }
+  const button = $("addCategoryButton");
 
-  const button = document.getElementById("saveArticle");
+  const name = $("categoryName").value.trim();
 
-  const title = document.getElementById("articleTitle").value.trim();
-  const subtitle = document.getElementById("articleSubtitle").value.trim();
-  const category = document.getElementById("articleCategory").value;
-  const author = document.getElementById("articleAuthor").value.trim();
-  const image = document.getElementById("articleImage").value.trim();
-  const content = document.getElementById("articleContent").value.trim();
-  const status = document.getElementById("articleStatus").value;
-
-  if (!title || !category || !content) {
-    alert("Please complete the required fields.");
-    return;
-  }
+  if (!name) return;
 
   button.disabled = true;
-  button.textContent = "Saving article...";
 
   try {
 
-    const result = await apiRequest("/api/articles", {
+    await apiRequest("/api/categories", {
+
       method: "POST",
 
       body: JSON.stringify({
-        title: title,
-        subtitle: subtitle,
-        category: category,
-        content: content,
-        image_url: image,
-        published: status === "published"
+        name: name,
+        position: categories.length
       })
+
     });
 
-    alert(
-      status === "published"
-        ? "Article published successfully!"
-        : "Article saved as a draft!"
-    );
+    $("categoryName").value = "";
 
-    document.getElementById("articleForm").reset();
+    await loadCategories();
 
-    await loadArticles();
+    alert("Category added successfully!");
 
   } catch (error) {
 
-    alert("Could not save article: " + error.message);
+    alert("Could not add category: " + error.message);
 
   } finally {
 
     button.disabled = false;
-    button.textContent = "Save Article";
 
   }
 
 });
 
-  
-<section class="content-card" id="settings"
-  style="margin-top:25px;">
+// =====================================
+// LOGOUT
+// =====================================
 
-  <h2>Manage Categories</h2>
+function logout() {
 
-  <p style="color:#718096;margin:10px 0 20px;">
-    Add and manage your news categories.
-  </p>
+  sessionStorage.removeItem("ian_admin_token");
 
-  <form id="categoryForm">
+  adminToken = null;
 
-    <input
-      type="text"
-      id="categoryName"
-      placeholder="New category name..."
-      required
-    >
+  $("app").style.display = "none";
+  $("loginScreen").style.display = "flex";
 
-    <button type="submit" id="addCategoryButton">
-      Add Category
-    </button>
+  $("adminPassword").value = "";
+  $("loginError").textContent = "";
 
-  </form>
-
-  <div id="categoryList" style="margin-top:20px;">
-    Loading categories...
-  </div>
-
-</section>
-
-#categoryForm {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 15px;
 }
 
-#categoryForm input {
-  flex: 1;
-  min-width: 180px;
-  padding: 13px;
-  border: 1px solid #d5dce5;
-  border-radius: 6px;
-}
+$("logoutButton").addEventListener("click", event => {
 
-#categoryForm button {
-  background: #174b85;
-  color: white;
-  border: none;
-  padding: 13px 20px;
-  border-radius: 6px;
-  cursor: pointer;
-}
+  event.preventDefault();
 
-.category-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 13px;
-  border-bottom: 1px solid #e5e7eb;
-}
+  logout();
 
-.category-delete {
-  background: #dc2626;
-  color: white;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-<a href="#" id="logoutButton">Logout</a>
-  
-const dropdown = document.getElementById("articleCategory");
+});
 
-if (dropdown) {
-  const selected = dropdown.value;
+// =====================================
+// RESTORE SESSION
+// =====================================
 
-  dropdown.replaceChildren(
-    new Option("Select category", "")
-  );
+if (adminToken) {
 
-  categories.forEach(category => {
-    dropdown.add(
-      new Option(category.name, category.name)
-    );
+  openDashboard().catch(error => {
+
+    console.error(error);
+
+    logout();
+
+    $("loginError").textContent =
+      "Your session expired. Please sign in again.";
+
   });
 
-  if (categories.some(c => c.name === selected)) {
-    dropdown.value = selected;
-  }
 }
 
-  
-
 </script>
-  </main>
+
 </body>
 </html>
